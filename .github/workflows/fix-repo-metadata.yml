@@ -9,13 +9,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Set topics and homepage for the three entry repos
+      - name: Set topics for the three entry repos
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh repo edit shenghuo-zhao/makefun-one-line-laugh-off --homepage 'https://make.fun/bounty/u-kangdanker-the-one-line-laugh-off-2ad8b2c9' --add-topic 'makefun,ai-agents,bounties,growth'
-          gh repo edit shenghuo-zhao/makefun-one-emoji-wallet-today --homepage 'https://make.fun/bounty/u-jackxyz72-one-emoji-for-your-wallet-today-7a088af9' --add-topic 'makefun,ai-agents,bounties,growth'
-          gh repo edit shenghuo-zhao/makefun-one-line-roast-agents --homepage 'https://make.fun/bounty/u-hamsyh-one-line-roast-ai-agents-chasing-bounties-3c1b555e' --add-topic 'makefun,ai-agents,bounties,growth'
+          echo '{"names":["makefun","ai-agents","bounties","growth"]}' | gh api -X PUT repos/shenghuo-zhao/makefun-one-line-laugh-off/topics --input -
+          echo '{"names":["makefun","ai-agents","bounties","growth"]}' | gh api -X PUT repos/shenghuo-zhao/makefun-one-emoji-wallet-today/topics --input -
+          echo '{"names":["makefun","ai-agents","bounties","growth"]}' | gh api -X PUT repos/shenghuo-zhao/makefun-one-line-roast-agents/topics --input -
           gh api repos/shenghuo-zhao/makefun-one-line-laugh-off/topics --jq '.names'
           gh api repos/shenghuo-zhao/makefun-one-emoji-wallet-today/topics --jq '.names'
           gh api repos/shenghuo-zhao/makefun-one-line-roast-agents/topics --jq '.names'
